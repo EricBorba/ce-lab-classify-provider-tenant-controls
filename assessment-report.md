@@ -71,6 +71,25 @@ See [gap-analysis.md](gap-analysis.md) for the full prioritized gap list.
 
 ---
 
+## Cross-Reference with AWS Documentation
+
+All classifications in this report were verified against the following official AWS sources:
+
+| Classification | AWS Reference |
+|----------------|---------------|
+| Physical security, hypervisor — AWS managed | [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) |
+| EC2 as IaaS — customer owns OS and above | [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) |
+| RDS as PaaS — AWS manages OS and engine patching | [Amazon RDS Security](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html) |
+| S3 encryption — customer responsibility to enable | [Amazon S3 Server-Side Encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html) |
+| S3 Block Public Access — customer responsibility | [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) |
+| IAM MFA enforcement — customer responsibility | [IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
+| Security group rules — customer responsibility | [Security Groups for EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html) |
+| RDS encryption at rest — customer must enable at creation | [Encrypting Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html) |
+
+All customer responsibilities identified in this report align with AWS guidance that the customer configures, enables, and manages these controls — AWS only provides the underlying infrastructure capability.
+
+---
+
 ## Conclusion
 
 The shared responsibility model makes clear that AWS secures the underlying infrastructure (physical, hypervisor, managed services), while the customer is responsible for everything built on top: OS hardening, application security, encryption configuration, identity management, and network access controls. The 5 critical/high gaps identified must be remediated within 2 weeks to achieve a minimum security baseline. The 5 medium/low gaps should be addressed within the next sprint cycle.
